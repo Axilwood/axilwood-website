@@ -10,6 +10,16 @@
       "source": "/videos/",
       "destination": "https://axilwood-videos.vercel.app/",
       "permanent": false
+    },
+    {
+      "source": "/apps/axilwood-music",
+      "destination": "/music",
+      "permanent": false
+    },
+    {
+      "source": "/apps/axilwood-music/",
+      "destination": "/music",
+      "permanent": false
     }
   ],
   "rewrites": [
