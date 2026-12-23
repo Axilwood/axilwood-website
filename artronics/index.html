@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artronics | Axilwood</title>
+    <meta name="description" content="Artronics by Axilwood: a private, offline-first Android personal finance ledger and encrypted vault that stays on your phone. Download the Direct APK.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Artronics | Axilwood">
+    <meta property="og:description" content="Private, offline-first Android personal finance ledger and encrypted vault that stays on your phone.">
+    <meta property="og:url" content="https://axilwood.com/artronics">
+    <meta property="og:image" content="https://axilwood.com/web-app-manifest-512x512.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #e4e4e7; overflow-x: hidden;}
+        .font-elegant { font-family: 'Cormorant Garamond', serif; }
+        .glass-panel { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .glass-nav { background: rgba(9, 9, 11, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .crimson-btn { background: linear-gradient(90deg, #e11d48, #be123c); }
+        .crimson-btn:hover { background: linear-gradient(90deg, #f43f5e, #e11d48); }
+        .tab-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; }
+        .tab-cards article { width: 100%; }
+        @media (min-width: 640px) {
+            .tab-cards article { width: calc(50% - 0.75rem); }
+        }
+        @media (min-width: 1280px) {
+            .tab-cards article { width: calc(25% - 1.125rem); }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-500/30 relative flex flex-col min-h-screen">
+
+    <div class="fixed top-[-10%] left-[-10%] w-[40%] h-[50%] bg-rose-600/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40%] h-[50%] bg-zinc-500/10 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+    <header class="glass-nav sticky top-0 z-50 w-full transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center relative z-10">
+            <a href="/" class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-3 group shrink-0">
+                <img src="/favicon.ico" alt="Axilwood Logo" class="w-8 h-8 drop-shadow-[0_0_8px_rgba(255,255,255,0.2)] transition-transform group-hover:scale-105">
+                Axilwood
+            </a>
+
+            <div class="hidden lg:flex space-x-5 xl:space-x-7 items-center">
+                <a href="/how-it-works.html" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">How It Works</a>
+                <a href="/features.html" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Features</a>
+                <a href="/about.html" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">About</a>
+                <a href="/support.html" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Support</a>
+                <a href="/music" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Music</a>
+                <a href="/videos" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Videos</a>
+                <a href="/artronics" class="text-sm font-medium text-white transition-colors">Artronics</a>
+            </div>
+
+            <div class="hidden lg:flex space-x-4 items-center">
+                <a href="/admin-cmd-99x.html" id="god-mode-btn" class="hidden items-center text-xs font-bold uppercase tracking-widest text-indigo-400 bg-indigo-500/10 border border-indigo-500/30 px-4 py-2 rounded-lg hover:bg-indigo-500/20 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 mr-2 animate-pulse"></span> Command Center
+                </a>
+                <button id="auth-btn" class="flex items-center text-sm font-semibold text-gray-300 hover:text-white transition-colors bg-white/5 hover:bg-white/10 border border-white/10 px-5 py-2 rounded-xl backdrop-blur-md">
+                    <svg class="w-4 h-4 mr-2" viewBox="0 0 48 48" id="google-icon"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.7 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+                    <span id="auth-btn-text">Sign In</span>
+                </button>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-gray-300 hover:text-white focus:outline-none p-2" aria-label="Open menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950/95 backdrop-blur-3xl border-t border-white/10 absolute top-full left-0 w-full shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            <div class="flex flex-col px-6 py-8 space-y-5">
+                <a href="/how-it-works.html" class="text-lg font-medium text-gray-300 hover:text-white">How It Works</a>
+                <a href="/features.html" class="text-lg font-medium text-gray-300 hover:text-white">Features</a>
+                <a href="/about.html" class="text-lg font-medium text-gray-300 hover:text-white">About</a>
+                <a href="/support.html" class="text-lg font-medium text-gray-300 hover:text-white">Support</a>
+                <a href="/music" class="text-lg font-medium text-gray-300 hover:text-white">Music</a>
+                <a href="/videos" class="text-lg font-medium text-gray-300 hover:text-white">Videos</a>
+                <a href="/artronics" class="text-lg font-medium text-white">Artronics</a>
+                <hr class="border-white/10 my-4">
+                <a href="/admin-cmd-99x.html" id="mobile-god-mode" class="hidden text-sm font-bold uppercase tracking-widest text-indigo-400 py-2">Command Center</a>
+                <button id="mobile-auth-btn" class="text-left text-base font-semibold text-white bg-white/10 border border-white/10 py-4 px-4 rounded-xl flex items-center justify-center mt-2 shadow-lg">
+                    <span id="mobile-auth-text">Sign In with Google</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-6 py-12 md:py-20">
+
+        <section class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
+            <div class="text-center lg:text-left">
+                <div class="inline-flex mb-6 px-4 py-1.5 rounded-full glass-panel border-white/10 shadow-xl">
+                    <span class="text-xs md:text-sm font-semibold tracking-widest uppercase text-rose-300">Artronics by Axilwood</span>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight leading-tight">Artronics</h1>
+                <p class="mt-6 text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Private, offline-first Android personal finance ledger and encrypted vault that stays on your phone.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                    <a data-apk-link href="https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk" download="artronics-0.2.2-direct-release.apk" class="inline-flex items-center justify-center h-14 px-6 w-full sm:w-60 sm:min-w-60 whitespace-nowrap crimson-btn text-white font-bold rounded-xl shadow-[0_0_20px_rgba(225,29,72,0.35)] transition-all hover:shadow-[0_0_30px_rgba(225,29,72,0.5)]">
+                        Download Direct APK
+                    </a>
+                    <a href="/artronics/privacy" class="inline-flex items-center justify-center h-14 px-6 w-full sm:w-60 sm:min-w-60 whitespace-nowrap bg-white/5 hover:bg-white/10 border border-rose-400/40 text-white font-bold rounded-xl transition-all">
+                        Privacy notice
+                    </a>
+                </div>
+                <p class="mt-4 text-sm text-gray-400 font-light">
+                    Version <span id="artronics-version">0.2.2</span> · 11.5 MB · Android 10+
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <div class="w-[230px] sm:w-[270px] rounded-[2rem] border border-white/15 bg-zinc-950 p-2 shadow-[0_30px_80px_rgba(225,29,72,0.22)]">
+                    <img src="/images/artronics/ledger-dark.png" alt="Artronics Ledger in dark mode with expense entry and bottom navigation" width="720" height="1560" class="w-full h-auto rounded-[1.45rem]">
+                </div>
+            </div>
+        </section>
+
+        <section id="checksum" class="mb-20">
+            <div class="glass-panel rounded-[2rem] p-6 md:p-8 border border-rose-500/20">
+                <div class="grid md:grid-cols-3 gap-6 mb-6">
+                    <div class="text-center">
+                        <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Package</p>
+                        <p class="text-white font-semibold">com.axilwood.artronics</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Build</p>
+                        <p class="text-white font-semibold">Direct Android APK · versionCode 7</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Size</p>
+                        <p class="text-white font-semibold">11.5 MB · 12,021,763 bytes</p>
+                    </div>
+                </div>
+                <div class="rounded-2xl bg-black/40 border border-white/10 p-4 md:p-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">SHA-256 checksum</p>
+                        <button type="button" id="copy-sha" class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-colors">Copy checksum</button>
+                    </div>
+                    <code id="apk-sha" class="block font-mono text-[11px] sm:text-sm md:text-base text-rose-100 break-all leading-relaxed select-all tracking-[0.12em] md:tracking-[0.18em]">e741ba29dd5ab441bbbebcf76e169f97a6d1d32451a2de23222012493787bb5a</code>
+                    <p id="copy-status" class="mt-2 text-xs text-gray-500 font-light min-h-[1rem]" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">Inside the app</h2>
+                <p class="text-gray-400 font-light max-w-2xl mx-auto">Minimal black and white surfaces, crimson actions, and a seven-tab bar that stays in reach.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+                <figure class="flex flex-col items-center">
+                    <div class="w-full max-w-[240px] rounded-[1.6rem] border border-white/10 bg-zinc-950 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+                        <img src="/images/artronics/ledger-light.png" alt="Artronics Ledger in light mode with empty expense list" width="720" height="1560" class="w-full h-auto rounded-[1.3rem]">
+                    </div>
+                    <figcaption class="mt-3 text-center text-sm text-gray-400 font-light">Ledger · Light</figcaption>
+                </figure>
+                <figure class="flex flex-col items-center">
+                    <div class="w-full max-w-[240px] rounded-[1.6rem] border border-white/10 bg-zinc-950 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+                        <img src="/images/artronics/ledger-dark.png" alt="Artronics Ledger in dark mode with a saved expense" width="720" height="1560" class="w-full h-auto rounded-[1.3rem]">
+                    </div>
+                    <figcaption class="mt-3 text-center text-sm text-gray-400 font-light">Ledger · Dark</figcaption>
+                </figure>
+                <figure class="flex flex-col items-center">
+                    <div class="w-full max-w-[240px] rounded-[1.6rem] border border-white/10 bg-zinc-950 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+                        <img src="/images/artronics/settings-light.png" alt="Artronics Settings in light mode with currency, theme, and scrambled PIN keypad" width="720" height="1560" class="w-full h-auto rounded-[1.3rem]">
+                    </div>
+                    <figcaption class="mt-3 text-center text-sm text-gray-400 font-light">Settings · PIN</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">Seven dedicated tabs</h2>
+                <p class="text-gray-400 font-light max-w-2xl mx-auto">Pulse, Ledger, Cycles, Wealth, Vault, Logins, and Settings each keep one job clear.</p>
+            </div>
+            <div class="tab-cards">
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Pulse</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Monthly overview and the base currency that every total follows.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Ledger</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Fast expense entry, Quick import, inline edit, and delete with Undo.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Cycles</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Recurring items that repeat on the schedule you set.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1m9-4a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Wealth</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Assets and net worth, kept beside the rest of the ledger.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Vault</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Encrypted card vault for the cards you keep on this phone.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Logins</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Encrypted password vault with a masked view and one-tap reveal.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col min-h-[220px]">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-rose-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Settings</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Currency, theme, PIN, backups, and the guarded local wipe.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">Privacy and security</h2>
+                <p class="text-gray-400 font-light max-w-2xl mx-auto">The ledger and vault stay on the device. Axilwood never opens an account for this app.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">On-device by default</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">No Axilwood account, no analytics SDK, no ad SDK, and no crash reporter. Your records stay in local storage on the phone.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">Scrambled PIN lock</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">The keypad shuffles on each unlock. Visible dots show what you entered, and the PIN lock returns when the app relaunches.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">Screenshot protection</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">FLAG_SECURE blocks screenshots. On Ledger you can allow screenshots for 60 seconds when you need a capture.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">Guarded local wipe</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Wipe local data takes four steps: Danger zone, warning, type DELETE, then master PIN. A countdown follows before anything is erased.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">Backups and themes</h2>
+                <p class="text-gray-400 font-light max-w-2xl mx-auto">Keep a copy you control, and match the phone with System, Light, or Dark.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-6">
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">Local encrypted archive</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Export and restore through Android's system file picker. The app does not ask for broad storage permission.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">Optional Drive backup</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Encrypted Google Drive backup uses the appDataFolder, and only when you ask for it.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">System, Light, Dark</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Follow the phone, or lock the app to Light or Dark. Ledger and Settings keep the same crimson actions in every theme.</p>
+                </article>
+                <article class="glass-panel p-8 rounded-[2rem] border border-white/5 hover:border-rose-500/30 transition-colors flex flex-col sm:min-h-[220px]">
+                    <h3 class="text-xl font-bold text-white mb-3">AED, INR, and USD</h3>
+                    <p class="text-gray-400 font-light leading-relaxed flex-1">Choose a base currency in Settings. Pulse and Ledger totals follow that choice.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">What's new in 0.2.2</h2>
+            </div>
+            <div class="glass-panel rounded-[2rem] p-8 border border-rose-500/20">
+                <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-3">0.2.2 · versionCode 7</p>
+                <p class="text-gray-300 font-light leading-relaxed">Initial public direct release: onboarding flow, scrambled PIN lock, Ledger with Quick import and editing, encrypted Vault and Logins, Light/Dark themes, encrypted backup/restore, and guarded local wipe.</p>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-white mb-3">How to install</h2>
+                <p class="text-gray-400 font-light max-w-2xl mx-auto">This Direct APK comes from axilwood.com. Android asks before it installs anything.</p>
+            </div>
+            <ol class="grid md:grid-cols-2 gap-4">
+                <li class="glass-panel rounded-2xl p-6 flex gap-4 min-h-[120px]">
+                    <span class="shrink-0 w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-bold flex items-center justify-center">1</span>
+                    <p class="text-gray-300 font-light pt-1">Tap Download Direct APK, or <a data-apk-link href="https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk" class="text-rose-300 hover:text-white">get the file here</a>.</p>
+                </li>
+                <li class="glass-panel rounded-2xl p-6 flex gap-4 min-h-[120px]">
+                    <span class="shrink-0 w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-bold flex items-center justify-center">2</span>
+                    <p class="text-gray-300 font-light pt-1">Open the file once the download finishes.</p>
+                </li>
+                <li class="glass-panel rounded-2xl p-6 flex gap-4 min-h-[120px]">
+                    <span class="shrink-0 w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-bold flex items-center justify-center">3</span>
+                    <p class="text-gray-300 font-light pt-1">If Android asks, allow your browser or files app to install apps. Phones phrase that setting differently.</p>
+                </li>
+                <li class="glass-panel rounded-2xl p-6 flex gap-4 min-h-[120px]">
+                    <span class="shrink-0 w-8 h-8 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-sm font-bold flex items-center justify-center">4</span>
+                    <p class="text-gray-300 font-light pt-1">Install, open Artronics, finish onboarding, and set your master PIN.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-[2rem] p-8 flex flex-col min-h-[220px]">
+                <h2 class="text-2xl font-bold text-white mb-3">Requirements</h2>
+                <p class="text-gray-400 font-light leading-relaxed flex-1">Android 10 or newer. Direct APK sideload. iPhone is not supported.</p>
+                <div class="mt-6 grid grid-cols-2 gap-3">
+                    <a data-apk-link href="https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-400/40 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Download APK</a>
+                    <a href="#checksum" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Checksum</a>
+                </div>
+            </div>
+            <div class="glass-panel rounded-[2rem] p-8 flex flex-col min-h-[220px]">
+                <h2 class="text-2xl font-bold text-white mb-3">Privacy and support</h2>
+                <p class="text-gray-400 font-light leading-relaxed flex-1">Read the on-device privacy notice, or write to support if install needs a hand.</p>
+                <div class="mt-6 grid grid-cols-2 gap-3">
+                    <a href="/artronics/privacy" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-400/40 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Privacy</a>
+                    <a href="/support.html" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Support</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-white/5 bg-black/50 backdrop-blur-md relative z-10 mt-auto">
+        <div class="container mx-auto px-6 py-10">
+            <div class="md:flex md:justify-between md:items-center gap-8">
+                <div class="mb-6 md:mb-0">
+                    <a href="/" class="text-2xl font-extrabold tracking-tight text-white flex items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+                        <img src="/favicon.ico" alt="Axilwood Logo" class="w-6 h-6 drop-shadow-md">
+                        Axilwood
+                    </a>
+                    <p class="mt-2 text-sm text-gray-500 font-light max-w-xs">Elevating industries through intelligent digital architecture.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-3 text-sm font-medium justify-items-start md:justify-items-end">
+                    <a href="/about.html" class="text-gray-500 hover:text-white transition-colors">About Us</a>
+                    <a href="/privacy.html" class="text-gray-500 hover:text-white transition-colors">Privacy & Terms</a>
+                    <a href="/support.html" class="text-gray-500 hover:text-white transition-colors">Support</a>
+                    <a href="/music" class="text-gray-500 hover:text-white transition-colors">Music</a>
+                    <a href="/videos" class="text-gray-500 hover:text-white transition-colors">Videos</a>
+                    <a href="/artronics" class="text-white transition-colors">Artronics</a>
+                </div>
+            </div>
+            <hr class="border-white/5 my-8">
+            <div class="text-center text-sm text-gray-600 font-light">
+                © 2026 Axilwood | A venture by Arjun Sudharsan
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var versionEl = document.getElementById('artronics-version');
+            var links = document.querySelectorAll('[data-apk-link]');
+            fetch('/artronics/version.json', { cache: 'no-store' })
+                .then(function (res) { return res.ok ? res.json() : null; })
+                .then(function (data) {
+                    if (!data) return;
+                    if (data.versionName && versionEl) versionEl.textContent = data.versionName;
+                    if (data.apkUrl) {
+                        links.forEach(function (link) { link.href = data.apkUrl; });
+                    }
+                    if (data.sha256) {
+                        var sha = document.getElementById('apk-sha');
+                        if (sha) sha.textContent = data.sha256;
+                    }
+                })
+                .catch(function () {});
+
+            var copyBtn = document.getElementById('copy-sha');
+            var statusEl = document.getElementById('copy-status');
+            if (copyBtn) {
+                copyBtn.addEventListener('click', function () {
+                    var value = document.getElementById('apk-sha').textContent.trim();
+                    var done = function () {
+                        statusEl.textContent = 'Checksum copied.';
+                        setTimeout(function () { statusEl.textContent = ''; }, 2000);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(value).then(done).catch(function () {
+                            statusEl.textContent = 'Select the checksum to copy it.';
+                        });
+                    } else {
+                        statusEl.textContent = 'Select the checksum to copy it.';
+                    }
+                });
+            }
+        })();
+    </script>
+
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+        const supabaseUrl = 'https://wqlwurobvkzjixkoivxf.supabase.co';
+        const supabaseKey = 'sb_publishable_I4rCqO3kdJLN-U8fgLoskA_AchQwKVr';
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        const ADMIN_EMAIL = "axilwoodpvtltd@gmail.com";
+
+        const authBtn = document.getElementById('auth-btn');
+        const authBtnText = document.getElementById('auth-btn-text');
+        const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+        const mobileAuthText = document.getElementById('mobile-auth-text');
+        const godModeBtn = document.getElementById('god-mode-btn');
+        const mobileGodModeBtn = document.getElementById('mobile-god-mode');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const googleIcon = document.getElementById('google-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        async function setupAuth() {
+            const { data: { session } } = await supabase.auth.getSession();
+
+            if (session) {
+                if (googleIcon) googleIcon.style.display = 'none';
+
+                if (session.user.email === ADMIN_EMAIL) {
+                    godModeBtn.classList.remove('hidden');
+                    godModeBtn.classList.add('flex');
+                    mobileGodModeBtn.classList.remove('hidden');
+                    mobileGodModeBtn.classList.add('block');
+
+                    authBtnText.innerText = 'Log Out';
+                    mobileAuthText.innerText = 'Log Out';
+                    const logoutAction = async () => {
+                        await supabase.auth.signOut();
+                        window.location.reload();
+                    };
+                    authBtn.onclick = logoutAction;
+                    mobileAuthBtn.onclick = logoutAction;
+                } else {
+                    authBtnText.innerText = 'Dashboard';
+                    mobileAuthText.innerText = 'Go to Dashboard';
+                    const gotoDashboard = () => window.location.href = '/Invitations';
+                    authBtn.onclick = gotoDashboard;
+                    mobileAuthBtn.onclick = gotoDashboard;
+                }
+            } else {
+                const loginAction = async () => {
+                    await supabase.auth.signInWithOAuth({
+                        provider: 'google',
+                        options: { redirectTo: window.location.origin + '/' }
+                    });
+                };
+                authBtn.onclick = loginAction;
+                mobileAuthBtn.onclick = loginAction;
+            }
+        }
+
+        setupAuth();
+    </script>
+</body>
+</html>

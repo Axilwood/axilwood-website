@@ -20,6 +20,26 @@
       "source": "/apps/axilwood-music/",
       "destination": "/music",
       "permanent": false
+    },
+    {
+      "source": "/Artronics",
+      "destination": "/artronics",
+      "permanent": false
+    },
+    {
+      "source": "/Artronics/",
+      "destination": "/artronics",
+      "permanent": false
+    },
+    {
+      "source": "/apps/artronics",
+      "destination": "/artronics",
+      "permanent": false
+    },
+    {
+      "source": "/apps/artronics/",
+      "destination": "/artronics",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -30,6 +50,10 @@
     {
       "source": "/apps/axilwood-music/:path*",
       "destination": "https://axilwood-videos.vercel.app/apps/axilwood-music/:path*"
+    },
+    {
+      "source": "/apps/artronics/:path*",
+      "destination": "https://axilwood-videos.vercel.app/apps/artronics/:path*"
     },
     {
       "source": "/Invitations/weddings/:slug",
@@ -86,6 +110,32 @@
         {
           "key": "Content-Disposition",
           "value": "attachment"
+        }
+      ]
+    },
+    {
+      "source": "/apps/artronics/(.*)\\.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    },
+    {
+      "source": "/artronics/version.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=60, s-maxage=60"
         }
       ]
     },
