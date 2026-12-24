@@ -1,0 +1,9 @@
+{
+  "versionCode": 7,
+  "versionName": "0.2.2",
+  "apkUrl": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
+  "url": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
+  "sha256": "e741ba29dd5ab441bbbebcf76e169f97a6d1d32451a2de23222012493787bb5a",
+  "mandatory": false,
+  "notes": "Initial public direct release: onboarding flow, scrambled PIN lock, Ledger with Quick import and editing, encrypted Vault and Logins, Light/Dark themes, encrypted backup/restore, and guarded local wipe."
+}
