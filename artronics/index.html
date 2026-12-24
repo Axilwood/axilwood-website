@@ -119,29 +119,21 @@
             </div>
         </section>
 
-        <section id="checksum" class="mb-20">
+        <section id="release" class="mb-20">
             <div class="glass-panel rounded-[2rem] p-6 md:p-8 border border-rose-500/20">
-                <div class="grid md:grid-cols-3 gap-6 mb-6">
-                    <div class="text-center">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center min-w-0">
                         <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Package</p>
-                        <p class="text-white font-semibold">com.axilwood.artronics</p>
+                        <p class="text-white font-semibold leading-snug break-words">com.axilwood.artronics</p>
                     </div>
-                    <div class="text-center">
+                    <div class="text-center min-w-0">
                         <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Build</p>
-                        <p class="text-white font-semibold">Direct Android APK · versionCode 7</p>
+                        <p class="text-white font-semibold leading-snug">Direct Android APK · <span class="whitespace-nowrap">versionCode&nbsp;7</span></p>
                     </div>
-                    <div class="text-center">
+                    <div class="text-center min-w-0">
                         <p class="text-xs font-bold uppercase tracking-widest text-rose-300 mb-2">Size</p>
-                        <p class="text-white font-semibold">11.5 MB · 12,021,763 bytes</p>
+                        <p class="text-white font-semibold leading-snug">11.5&nbsp;MB · <span class="whitespace-nowrap">12,021,763&nbsp;bytes</span></p>
                     </div>
-                </div>
-                <div class="rounded-2xl bg-black/40 border border-white/10 p-4 md:p-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-                        <p class="text-xs font-bold uppercase tracking-widest text-gray-400">SHA-256 checksum</p>
-                        <button type="button" id="copy-sha" class="inline-flex items-center justify-center h-10 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-colors">Copy checksum</button>
-                    </div>
-                    <code id="apk-sha" class="block font-mono text-[11px] sm:text-sm md:text-base text-rose-100 break-all leading-relaxed select-all tracking-[0.12em] md:tracking-[0.18em]">e741ba29dd5ab441bbbebcf76e169f97a6d1d32451a2de23222012493787bb5a</code>
-                    <p id="copy-status" class="mt-2 text-xs text-gray-500 font-light min-h-[1rem]" aria-live="polite"></p>
                 </div>
             </div>
         </section>
@@ -320,9 +312,8 @@
             <div class="glass-panel rounded-[2rem] p-8 flex flex-col min-h-[220px]">
                 <h2 class="text-2xl font-bold text-white mb-3">Requirements</h2>
                 <p class="text-gray-400 font-light leading-relaxed flex-1">Android 10 or newer. Direct APK sideload. iPhone is not supported.</p>
-                <div class="mt-6 grid grid-cols-2 gap-3">
-                    <a data-apk-link href="https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-rose-400/40 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Download APK</a>
-                    <a href="#checksum" class="inline-flex items-center justify-center h-12 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Checksum</a>
+                <div class="mt-6">
+                    <a data-apk-link href="https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk" class="inline-flex items-center justify-center h-12 px-3 w-full rounded-xl bg-white/5 hover:bg-white/10 border border-rose-400/40 text-white font-semibold text-center whitespace-nowrap text-sm sm:text-base">Download APK</a>
                 </div>
             </div>
             <div class="glass-panel rounded-[2rem] p-8 flex flex-col min-h-[220px]">
@@ -374,31 +365,8 @@
                     if (data.apkUrl) {
                         links.forEach(function (link) { link.href = data.apkUrl; });
                     }
-                    if (data.sha256) {
-                        var sha = document.getElementById('apk-sha');
-                        if (sha) sha.textContent = data.sha256;
-                    }
                 })
                 .catch(function () {});
-
-            var copyBtn = document.getElementById('copy-sha');
-            var statusEl = document.getElementById('copy-status');
-            if (copyBtn) {
-                copyBtn.addEventListener('click', function () {
-                    var value = document.getElementById('apk-sha').textContent.trim();
-                    var done = function () {
-                        statusEl.textContent = 'Checksum copied.';
-                        setTimeout(function () { statusEl.textContent = ''; }, 2000);
-                    };
-                    if (navigator.clipboard && navigator.clipboard.writeText) {
-                        navigator.clipboard.writeText(value).then(done).catch(function () {
-                            statusEl.textContent = 'Select the checksum to copy it.';
-                        });
-                    } else {
-                        statusEl.textContent = 'Select the checksum to copy it.';
-                    }
-                });
-            }
         })();
     </script>
 
