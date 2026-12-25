@@ -1,9 +1,9 @@
 {
-  "versionCode": 7,
-  "versionName": "0.2.2",
-  "apkUrl": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
-  "url": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
-  "sha256": "e741ba29dd5ab441bbbebcf76e169f97a6d1d32451a2de23222012493787bb5a",
+  "versionCode": 13,
+  "versionName": "0.3.5",
+  "apkUrl": "https://axilwood.com/apps/artronics/artronics-0.3.5-direct-release.apk",
+  "url": "https://axilwood.com/apps/artronics/artronics-0.3.5-direct-release.apk",
+  "sha256": "fad30a12448086761f7a4a86ce91c6039ae5817c9b453097a5b0d3e6bf37edbb",
   "mandatory": false,
-  "notes": "Initial public direct release: onboarding flow, scrambled PIN lock, Ledger with Quick import and editing, encrypted Vault and Logins, Light/Dark themes, encrypted backup/restore, and guarded local wipe."
+  "notes": "Swiss Fintech + Liquid Glass UI, 1-tap Google Account Drive backup and Gmail bill sync, separate Vault and Logins PINs with biometric reveal, and full encrypted Vault dossiers."
 }
