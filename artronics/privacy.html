@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Artronics Privacy | Axilwood</title>
-    <meta name="description" content="Artronics privacy notice: the ledger and vault stay on your phone. No Axilwood account, analytics, ads, or crash reporter.">
+    <meta name="description" content="Artronics privacy policy: ledger, vault, and logins stay on your device. No Axilwood account, analytics, ads, or crash reporter. Effective 30 December 2026.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Artronics Privacy | Axilwood">
     <meta property="og:url" content="https://axilwood.com/artronics/privacy">
@@ -20,7 +20,7 @@
         .policy-content p, .policy-content li { margin-bottom: 1rem; line-height: 1.8; color: #a1a1aa; font-weight: 300; }
         .policy-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1rem; color: #a1a1aa; font-weight: 300; }
         .policy-content strong { color: #d4d4d8; font-weight: 600; }
-        .policy-content a { color: #fda4af; }
+        .policy-content a { color: #fda4af; overflow-wrap: anywhere; word-break: break-word; }
         .policy-content a:hover { color: #ffffff; }
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #09090b; }
@@ -88,37 +88,55 @@
             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose-600 to-rose-400"></div>
 
             <p class="text-xs font-semibold tracking-widest uppercase text-rose-300 mb-3">Artronics by Axilwood</p>
-            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-2">Privacy notice</h1>
-            <p class="text-sm font-medium tracking-widest uppercase text-gray-500 mb-8">On-device ledger and vault · Direct build 0.3.5</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white mb-6">Privacy Policy</h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-center">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-gray-500 mb-1">Developer</p>
+                    <p class="text-sm font-medium text-white">Axilwood</p>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-center">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-gray-500 mb-1">Effective date</p>
+                    <p class="text-sm font-medium text-white">30 December 2026</p>
+                </div>
+                <div class="rounded-xl bg-white/5 border border-white/10 px-4 py-3 text-center">
+                    <p class="text-[11px] font-semibold tracking-widest uppercase text-gray-500 mb-1">Contact</p>
+                    <p class="text-sm font-medium"><a href="mailto:support@axilwood.com" class="text-rose-300 hover:text-white transition-colors">support@axilwood.com</a></p>
+                </div>
+            </div>
 
             <div class="policy-content">
-                <p>Artronics is a private, offline-first Android personal finance ledger and encrypted vault. The ledger and vault stay on your phone. This notice describes what stays local, and the few network calls the app makes only when you ask.</p>
+                <p>Artronics keeps your ledger, vault, and logins on your device. There is no Axilwood account, no analytics, no ads, and no crash reporter.</p>
 
-                <h2>What stays on the device</h2>
-                <p>Expenses, cycles, wealth records, vault cards, logins, settings, and the PIN verifier live in local databases on the phone. Axilwood does not run an Artronics account, and the app does not include an analytics SDK, an ad SDK, or a crash reporter.</p>
+                <h2>Permissions</h2>
+                <p>The app does not ask for SMS, contacts, call logs, location, or all-files access.</p>
+
+                <h2>Notifications</h2>
+                <p>Notifications are optional. If you allow them, Artronics can remind you the day before a bill, renewal, or other saved date. Reminder notices do not include card numbers, passwords, or other secrets. You can turn reminders off in Settings.</p>
+
+                <h2>Network</h2>
+                <p>Network is used for exchange rates, optional Google access, and encrypted backup:</p>
                 <ul>
-                    <li><strong>No Axilwood account</strong> is created or required.</li>
-                    <li><strong>No analytics SDK</strong> is bundled.</li>
-                    <li><strong>No ad SDK</strong> is bundled.</li>
-                    <li><strong>No crash reporter</strong> is bundled.</li>
+                    <li>Exchange rates come from api.frankfurter.dev. The request contains currency codes, not your transactions.</li>
+                    <li>Google sign-in asks for your email and permission to store an encrypted backup in your own Google Drive app folder. Artronics cannot see your other Drive files. Disconnect revokes Artronics' Google access.</li>
+                    <li>Gmail access is separate and optional. If you turn on bill sync, Artronics downloads statement and bill emails and parses them on your device. It never sends, changes, or deletes email. Derived bill details — issuer, amounts, dates, last 4 digits, and the Gmail message ID — are saved in the ledger. Those details are included in encrypted backups, including the backup in your own Google Drive. Gmail data is not sold or used for ads.</li>
+                    <li>Artronics' use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements: <a href="https://developers.google.com/terms/api-services-user-data-policy">https://developers.google.com/terms/api-services-user-data-policy</a></li>
                 </ul>
 
-                <h2>Network only when you ask</h2>
-                <p>Artronics stays offline unless you start one of these optional actions:</p>
-                <ul>
-                    <li><strong>Exchange rates:</strong> <span class="font-mono text-sm text-gray-300">api.frankfurter.dev</span> when you convert amounts.</li>
-                    <li><strong>Encrypted Google Drive backup:</strong> Google Drive when you start 1-tap Google Account Drive backup or restore.</li>
-                    <li><strong>Gmail bill sync:</strong> Gmail when you start bill sync. Imported bills stay in the local ledger after the sync finishes.</li>
-                    <li><strong>Direct build update checks:</strong> <a href="https://axilwood.com/artronics/version.json">https://axilwood.com/artronics/version.json</a> when the Direct build looks for an update.</li>
-                </ul>
-                <p>Local encrypted archive export and restore use Android's system file picker. That path does not need a broad storage permission.</p>
+                <h2>Sync and backup</h2>
+                <p>Once Gmail bill sync is enabled, sync runs automatically. Once backup is enabled, encrypted auto-backup also runs automatically. Auto-backup can be kept in Documents/Artronics on your device and in your Drive app folder. Restore asks for the old Vault PIN or your recovery code. A wrong PIN or recovery code restores nothing.</p>
 
-                <h2>Lock, screenshots, and wipe</h2>
-                <p>The master PIN lock returns on relaunch. Vault and Logins keep separate PINs, with biometric reveal for those vaults. Screenshot protection uses Android <span class="font-mono text-sm text-gray-300">FLAG_SECURE</span>. Ledger can allow screenshots for 60 seconds when you tap that control.</p>
-                <p>Settings wipe deletes local databases, the PIN verifier, and keystore-wrapped keys. The wipe is guarded in four steps: Danger zone, warning, type <strong>DELETE</strong>, then master PIN. A countdown follows.</p>
+                <h2>Recovery code</h2>
+                <p>You can create a recovery code that only you hold. Artronics shows it once and does not store it in plaintext or upload it. The code wraps the keys needed to reset the Vault PIN and the Logins PIN, and to open backups protected by the Vault PIN. A manual backup sealed with a separate passphrase needs that passphrase. If you lose both the PIN and the recovery code, the locked section can only be cleared.</p>
+
+                <h2>Privacy page</h2>
+                <p>The privacy page is <a href="https://axilwood.com/artronics/privacy">https://axilwood.com/artronics/privacy</a></p>
+
+                <h2>Wipe</h2>
+                <p>Wipe in Settings deletes the local databases, PIN verifiers, wrapped keys, the on-device auto-backup, and scheduled reminders. It does not delete backups already stored in Google Drive. Delete Drive backups in Settings removes the app's Drive backups and pauses Drive auto-upload until you turn it back on.</p>
 
                 <h2>Contact</h2>
-                <p>Questions about Artronics go to <a href="mailto:support@axilwood.com">support@axilwood.com</a> or the <a href="/support.html">support page</a>. Return to the <a href="/artronics">Artronics download page</a>.</p>
+                <p>Developer: Axilwood. Effective date: 30 December 2026. Contact email: <a href="mailto:support@axilwood.com">support@axilwood.com</a>.</p>
             </div>
 
             <div class="mt-10 grid sm:grid-cols-2 gap-4">
