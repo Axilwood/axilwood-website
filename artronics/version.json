@@ -1,9 +1,9 @@
 {
-  "versionCode": 7,
-  "versionName": "0.2.2",
-  "apkUrl": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
-  "url": "https://axilwood.com/apps/artronics/artronics-0.2.2-direct-release.apk",
-  "sha256": "e741ba29dd5ab441bbbebcf76e169f97a6d1d32451a2de23222012493787bb5a",
+  "versionCode": 15,
+  "versionName": "0.4.1",
+  "apkUrl": "https://axilwood.com/apps/artronics/artronics-0.4.1-direct-release.apk",
+  "url": "https://axilwood.com/apps/artronics/artronics-0.4.1-direct-release.apk",
+  "sha256": "8c0876811ec481e4ef8710a35e45f517ba4fe242e99bda6532eb01d87fc59bb0",
   "mandatory": false,
-  "notes": "Initial public direct release: onboarding flow, scrambled PIN lock, Ledger with Quick import and editing, encrypted Vault and Logins, Light/Dark themes, encrypted backup/restore, and guarded local wipe."
+  "notes": "New Liquid Glass design, reminders before bills and renewals, optional Gmail bill sync, automatic encrypted backups, a personal recovery code, and separate Vault and Logins PINs."
 }
