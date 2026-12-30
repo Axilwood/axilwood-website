@@ -162,7 +162,7 @@
                 
                 <div class="mb-6">
                     <label class="block font-sans font-bold text-sm md:text-base mb-2 text-center uppercase tracking-widest accent">Your Name</label>
-                    <input type="text" id="guest-name" placeholder="e.g. John Doe" class="w-full max-w-[250px] mx-auto block glass-input rounded-xl p-3 text-center font-sans font-semibold transition-all">
+                    <input type="text" id="guest-name" maxlength="80" placeholder="e.g. John Doe" class="w-full max-w-[250px] mx-auto block glass-input rounded-xl p-3 text-center font-sans font-semibold transition-all">
                 </div>
 
                 <div class="w-full h-px bg-divider mb-6 opacity-30"></div>
@@ -235,11 +235,7 @@
             const pathParts = window.location.pathname.split('/');
             const slug = pathParts[pathParts.length - 1]; 
 
-            const { data, error } = await supabase
-                .from('wedding_invites')
-                .select('*')
-                .eq('slug', slug)
-                .single(); 
+            const { data, error } = await supabase.rpc('get_public_invite', { p_slug: slug });
 
             if (error || !data) {
                 document.getElementById('loading').classList.add('hidden');
@@ -317,6 +313,10 @@
                 document.getElementById('guest-slider-section').classList.remove('hidden');
             });
 
+            const showRsvpFailure = (thankYou) => {
+                thankYou.innerText = "Oops! Something went wrong. Please try again.";
+            };
+
             // 1. Handling the DECLINE
             document.getElementById('btn-decline').addEventListener('click', async () => {
                 document.getElementById('rsvp-buttons').classList.add('hidden');
@@ -327,18 +327,16 @@
                 thankYou.innerText = "Saving your response...";
                 thankYou.classList.remove('hidden');
 
-                const currentRsvps = data.rsvps || [];
-                currentRsvps.push({
-                    name: "Guest (Declined)",
-                    guests: 0,
-                    status: "declined",
-                    timestamp: new Date().toISOString()
+                const { data: rsvpResult, error: rsvpError } = await supabase.rpc('add_rsvp', {
+                    p_slug: slug,
+                    p_status: 'declined'
                 });
 
-                await supabase
-                    .from('wedding_invites')
-                    .update({ rsvps: currentRsvps })
-                    .eq('slug', slug);
+                if (rsvpError || !rsvpResult?.ok) {
+                    console.error("RSVP Save Error:", rsvpError || rsvpResult);
+                    showRsvpFailure(thankYou);
+                    return;
+                }
 
                 thankYou.innerText = "We will miss you! Thank you for letting us know.";
             });
@@ -347,6 +345,7 @@
             document.getElementById('btn-confirm-rsvp').addEventListener('click', async () => {
                 const count = guestInput.value;
                 const displayCount = count === "5" ? "5+" : count;
+                const guests = parseInt(count, 10);
                 const rsvpName = guestNameInput.value.trim() || "Anonymous Guest";
                 
                 document.getElementById('guest-slider-section').classList.add('hidden');
@@ -357,22 +356,21 @@
                 thankYou.innerText = "Saving your RSVP...";
                 thankYou.classList.remove('hidden');
 
-                const currentRsvps = data.rsvps || [];
-                currentRsvps.push({
-                    name: rsvpName,
-                    guests: parseInt(count),
-                    status: "attending",
-                    timestamp: new Date().toISOString()
+                if (!Number.isInteger(guests) || guests < 1 || guests > 5 || rsvpName.length > 80) {
+                    showRsvpFailure(thankYou);
+                    return;
+                }
+
+                const { data: rsvpResult, error: rsvpError } = await supabase.rpc('add_rsvp', {
+                    p_slug: slug,
+                    p_status: 'attending',
+                    p_name: rsvpName,
+                    p_guests: guests
                 });
 
-                const { error: updateError } = await supabase
-                    .from('wedding_invites')
-                    .update({ rsvps: currentRsvps })
-                    .eq('slug', slug);
-
-                if (updateError) {
-                    console.error("RSVP Save Error:", updateError);
-                    thankYou.innerText = "Oops! Something went wrong. Please try again.";
+                if (rsvpError || !rsvpResult?.ok) {
+                    console.error("RSVP Save Error:", rsvpError || rsvpResult);
+                    showRsvpFailure(thankYou);
                     return;
                 }
 
